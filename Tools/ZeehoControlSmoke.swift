@@ -34,7 +34,9 @@ struct ZeehoControlSmoke {
             let acknowledgement = try TailingProtocol.zeehoExtensionReply(to: request, profile: .zeehoSEPlus)
             precondition(acknowledgement == nil)
         }
-        precondition(TailingError.protocolFailure("test").localizedDescription.contains("PXC"))
+        let detail = "unexpected control command"
+        precondition(TailingError.protocolFailure(detail).localizedDescription.contains(detail),
+                     "The protocol error should preserve the diagnostic detail")
         print("PASS: 5 SE+ notification acknowledgements, 6.2/4.3 profile isolation, identifiers, empty payloads, semantic-command and reply-loop exclusion")
     }
 }
